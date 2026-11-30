@@ -1,0 +1,12 @@
+{
+  "original": {"name":"Signal Studio","category":"Original","description":"Orbital lights and a clean broadcast frame.","accent":"#baff83","theme":"signal"},
+  "signature": {"name":"Signature","category":"Made for you","description":"Your own colours, pattern and name tag, generated from your Twitch channel. Unlocks when Twitch confirms your channel.","accent":"#baff83","theme":"signal","verifiedOnly":true},
+  "voxel": {"name":"Block Frontier","category":"Voxel adventure","description":"Block-built worlds, emerald accents, and pixel details.","accent":"#b4ff7e","theme":"tide","reference":"https://www.minecraft.net/en-us/about-minecraft"},
+  "court": {"name":"Court Lights","category":"Basketball","description":"Warm hardwood tones, bold sports type, and scoreboard trim.","accent":"#ffb46b","theme":"ember","reference":"https://nba.2k.com/"},
+  "westcoast": {"name":"West Coast Heat","category":"Open-world cars","description":"City streets, sunset tones, and street-racer graphics.","accent":"#ffd18d","theme":"ember","reference":"https://www.rockstargames.com/gta-v"},
+  "vice": {"name":"Neon Coast","category":"Open-world city","description":"Coastal streets, hot-pink neon, and violet shadows.","accent":"#ffa5dc","theme":"signal","reference":"https://www.rockstargames.com/VI"},
+  "obby": {"name":"Obby Arcade","category":"Obstacle platformer","description":"Playful blocks, bright pastels, and arcade trim.","accent":"#99ecff","theme":"tide","reference":"https://www.roblox.com/charts"},
+  "tactical": {"name":"Night Ops","category":"Tactical action","description":"Industrial shadows, amber markers, and a field monitor frame.","accent":"#f5d38c","theme":"ember","reference":"https://www.callofduty.com/"},
+  "drift": {"name":"Midnight Drift","category":"Cars and racing","description":"Motorsport lines, dark tarmac, and high-visibility lime.","accent":"#c3ff62","theme":"tide","reference":"https://www.speed-dreams.net/"},
+  "nightcore": {"name":"Nightcore Afterhours","category":"Nightcore","description":"Violet city lights, audio-reactive styling, and electric cyan.","accent":"#c9aeff","theme":"signal"}
+}

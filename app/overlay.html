@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stream-E overlay</title>
+  <link rel="stylesheet" href="overlay.css">
+  <link rel="stylesheet" href="street.css">
+  <link rel="stylesheet" href="poster.css">
+  <script defer src="overlay.js"></script>
+</head>
+<body>
+  <main class="stage" id="stage" data-scene="starting" data-theme="signal" data-motion="flow" data-decor="orbit">
+    <div class="screen" aria-live="off">
+      <div class="backdrop"></div>
+      <div class="sig-tag" aria-hidden="true"></div>
+      <div class="art" hidden></div>
+      <div class="grid"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <div class="horizon" aria-hidden="true"></div>
+      <div class="pack-atmosphere" aria-hidden="true"></div>
+      <div class="orbital" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="world"><i></i><i></i><i></i><i></i></div>
+        <div class="ring ring-wide"></div>
+        <div class="ring ring-thin"></div>
+        <div class="ring ring-dotted"></div>
+        <div class="ring ring-orbit"><i></i></div>
+        <div class="orbit-star orbit-star-a">✦</div><div class="orbit-star orbit-star-b">✧</div>
+      </div>
+      <div class="guide guide-left" aria-hidden="true"></div><div class="guide guide-right" aria-hidden="true"></div>
+      <div class="screen-brand"><span aria-hidden="true">✳</span><strong class="brand-text"></strong></div>
+      <div class="screen-status"><b></b><span></span></div>
+      <div class="sig-sticker" hidden><small>Made for</small><strong></strong></div>
+      <section class="scene-card">
+        <div class="pack-trim" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="scene-copy"><div class="kicker"><i aria-hidden="true">✦</i><span></span></div><h1></h1><p></p></div>
+        <div class="scene-timer" hidden>
+          <strong class="timer-value"></strong>
+          <div class="timer-info"><small class="timer-label"></small><span class="timer-note"></span><div class="timer-bar" hidden><i></i></div></div>
+        </div>
+        <div class="scene-handle" hidden>
+          <b aria-hidden="true">♥</b>
+          <div><small>Follow for the next stream</small><strong><span class="handle-host"></span><span class="handle-name"></span></strong></div>
+        </div>
+        <div class="scene-next" hidden><small>Next stream</small><strong></strong></div>
+      </section>
+      <aside class="screen-panel" hidden><h2>Chat</h2><div class="screen-chat"></div><div class="screen-latest" hidden><small>Latest follower</small><strong></strong></div></aside>
+      <div class="screen-foot"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span></span></div>
+      <div class="frame-corner" aria-hidden="true"></div>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+    </div>
+    <div class="live-screen" hidden>
+      <div class="preview-world" aria-hidden="true"><div></div></div>
+      <div class="live-edge" aria-hidden="true"></div>
+      <div class="pack-live-trim" aria-hidden="true"><i></i><i></i></div>
+      <div class="live-brand"><div class="brand-icon" aria-hidden="true">✳</div><div><strong class="brand-text"></strong><div class="live-label"><i></i> ON AIR</div></div></div>
+      <div class="viewer" hidden><span>◉</span><strong></strong><span>watching</span></div>
+      <div class="chat" hidden></div>
+      <div class="follower" hidden><div class="follower-icon">✦</div><div><small>NEW FOLLOWER</small><strong></strong></div></div>
+      <div class="remote chat-remote" hidden></div><div class="remote viewers-remote" hidden></div><div class="remote follower-remote" hidden></div>
+    </div>
+  </main>
+</body>
+</html>

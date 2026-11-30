@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fdev9155-debug.github.io/stream-e/sitemap.xml

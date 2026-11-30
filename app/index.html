@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101118"><title>Stream-E Studio · Web</title><meta name="description" content="Design animated stream scenes for Twitch and Kick in your browser, then send them straight to OBS."><link rel="icon" href="stream-e.ico"><link rel="stylesheet" href="studio.css"><script>window.STREAME_PACKS = {"original": {"name": "Signal Studio", "category": "Original", "description": "Orbital lights and a clean broadcast frame.", "accent": "#baff83", "theme": "signal"}, "signature": {"name": "Signature", "category": "Made for you", "description": "Your own colours, pattern and name tag, generated from your Twitch channel. Unlocks when Twitch confirms your channel.", "accent": "#baff83", "theme": "signal", "verifiedOnly": true}, "voxel": {"name": "Block Frontier", "category": "Voxel adventure", "description": "Block-built worlds, emerald accents, and pixel details.", "accent": "#b4ff7e", "theme": "tide", "reference": "https://www.minecraft.net/en-us/about-minecraft"}, "court": {"name": "Court Lights", "category": "Basketball", "description": "Warm hardwood tones, bold sports type, and scoreboard trim.", "accent": "#ffb46b", "theme": "ember", "reference": "https://nba.2k.com/"}, "westcoast": {"name": "West Coast Heat", "category": "Open-world cars", "description": "City streets, sunset tones, and street-racer graphics.", "accent": "#ffd18d", "theme": "ember", "reference": "https://www.rockstargames.com/gta-v"}, "vice": {"name": "Neon Coast", "category": "Open-world city", "description": "Coastal streets, hot-pink neon, and violet shadows.", "accent": "#ffa5dc", "theme": "signal", "reference": "https://www.rockstargames.com/VI"}, "obby": {"name": "Obby Arcade", "category": "Obstacle platformer", "description": "Playful blocks, bright pastels, and arcade trim.", "accent": "#99ecff", "theme": "tide", "reference": "https://www.roblox.com/charts"}, "tactical": {"name": "Night Ops", "category": "Tactical action", "description": "Industrial shadows, amber markers, and a field monitor frame.", "accent": "#f5d38c", "theme": "ember", "reference": "https://www.callofduty.com/"}, "drift": {"name": "Midnight Drift", "category": "Cars and racing", "description": "Motorsport lines, dark tarmac, and high-visibility lime.", "accent": "#c3ff62", "theme": "tide", "reference": "https://www.speed-dreams.net/"}, "nightcore": {"name": "Nightcore Afterhours", "category": "Nightcore", "description": "Violet city lights, audio-reactive styling, and electric cyan.", "accent": "#c9aeff", "theme": "signal"}};window.STREAME_WEB = {"packArt": {"westcoast": "art/westcoast.webp", "obby": "art/obby.webp", "drift": "art/drift.webp", "nightcore": "art/nightcore.webp"}, "credits": {"westcoast": {"title": "Cruising the 6th Street Bridge, Los Angeles", "author": "Downtowngal", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "source": "https://commons.wikimedia.org/wiki/File:Cruising_the_6th_Street_Bridge%2C_Los_Angeles.jpg", "changes": "Resized and converted to WebP for display in Stream-E."}, "drift": {"title": "TORCS road race corner", "author": "Bernhard Wymann / TORCS contributors", "license": "Free Art License 1.3", "license_url": "https://artlibre.org/licence/lal/en/", "source": "https://torcs.sourceforge.net/licenses/", "changes": "Resized and converted to WebP for display in Stream-E."}, "nightcore": {"title": "Shinjuku by Night", "author": "Fboas", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_by_Night.jpg", "changes": "Resized and converted to WebP for display in Stream-E."}, "obby": {"title": "Platformer Kit preview", "author": "Kenney", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "source": "https://kenney.nl/assets/platformer-kit", "changes": "Resized and converted to WebP for display in Stream-E."}}};</script><script defer src="obs-web.js"></script><script defer src="web-api.js"></script><script defer src="studio.js"></script><style>
+label[for="obs-path"], .password-row:has(#obs-path), #open-pack-row { display: none !important; }
+#web-scene-links { gap: 8px 14px; align-items: center; }
+#web-scene-links .link-button { text-decoration: none; }
+</style></head>
+<body>
+<div class="shell">
+ <aside class="sidebar">
+  <div class="brand"><span class="mark"><img src="stream-e-mark.png" alt=""></span><div>Stream-E<span> STUDIO</span></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav aria-label="Workspace">
+   <button data-page="studio" class="nav active" aria-label="Overlay studio"><i>◈</i> Overlay studio</button>
+   <button data-page="channel" class="nav" aria-label="Channel setup"><i>◉</i> Channel setup<span class="nav-dot"></span></button>
+   <button data-page="obs" class="nav" aria-label="OBS and diagnostics"><i>⛭</i> OBS &amp; diagnostics</button>
+  </nav>
+  <div class="sidebar-end">
+   <div class="workspace"><span class="avatar" id="avatar">✳</span><div><strong><span id="workspace-name">Your workspace</span><span class="verified-badge" id="verified-badge" hidden title="Verified Twitch channel">✓ Verified</span></strong><small id="workspace-platform">Add a stream channel</small></div></div>
+   <div class="build">STREAM-E <span>WEB</span></div>
+  </div>
+ </aside>
+ <div class="main">
+  <header><div class="breadcrumb"><span>Workspace</span><i>›</i><strong id="crumb">Overlay studio</strong></div><button class="obs-status" data-page="obs"><b id="obs-dot"></b><span id="obs-status">OBS not connected</span></button></header>
+  <main>
+   <section id="page-studio" class="page">
+    <div class="title-row"><div><div class="eyebrow"><b></b> STREAM DESIGN</div><h1>Overlay studio<span>.</span></h1><p>Design your scenes, then send them straight to OBS.</p></div><button class="primary" id="top-action">Set up OBS <span>↗</span></button></div>
+    <div class="studio-grid">
+     <div class="stage">
+      <div class="frame">
+       <div class="frame-bar"><div class="frame-name"><span class="signal"></span> Scene preview</div><div class="frame-actions"><span class="resolution">16:9</span><button class="icon-button" id="play" title="Pause preview motion" aria-label="Pause preview motion">Ⅱ</button><button class="icon-button" id="expand" title="Full-screen preview" aria-label="Full-screen preview">⛶</button></div></div>
+       <div class="viewport" id="viewport"><iframe id="preview" title="Animated scene preview" src="overlay.html?preview=1"></iframe></div>
+       <div class="frame-foot"><span><b></b><label id="current-scene">Starting soon</label></span><span id="preview-note">Preview shows sample alerts</span></div>
+      </div>
+      <div class="strip-title"><h2>Scenes</h2><button class="ghost small" id="test-alert">✧ &nbsp; Test alert</button></div>
+      <div id="scenes" class="scenes" aria-label="Preview scene"></div>
+     </div>
+     <aside class="inspector">
+      <div class="inspector-head"><span class="inspector-symbol">✳</span><div><h2>Style editor</h2><p>Make the stream yours</p></div></div>
+      <div class="inspector-body">
+       <button id="open-packs" class="pack-current" aria-haspopup="dialog"><span id="current-pack-thumb" class="pack-current-thumb" aria-hidden="true"></span><span class="pack-current-copy"><span>Scene pack</span><strong id="current-pack">Stream-E Original</strong></span><span aria-hidden="true">›</span></button>
+       <label class="label">Theme</label><div class="themes" aria-label="Theme"><button data-theme="signal"><i></i>Signal</button><button data-theme="ember"><i></i>Ember</button><button data-theme="tide"><i></i>Tide</button></div>
+       <label class="label" for="brand-name">On-screen name</label><input id="brand-name" maxlength="30" placeholder="Your channel name">
+       <div class="two"><label><span class="label">Accent</span><span class="color-field"><input id="accent" type="color" value="#a8ff6a" aria-label="Theme accent"><span id="hex"></span></span></label><label><span class="label">Motion</span><select id="motion"><option value="flow">Flow</option><option value="pulse">Pulse</option><option value="off">Still</option></select></label></div>
+       <label class="label" for="scene-text">Scene headline</label><input id="scene-text" maxlength="38">
+       <div class="two"><label><span class="label">Starting soon countdown</span><select id="countdown"><option value="0">Off</option><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label><label><span class="label">Follower alert sound</span><select id="alert-sound"><option value="on">Chime</option><option value="off">Silent</option></select></label></div>
+       <label class="label" for="socials">Socials (shown on the scene cards)</label><input id="socials" maxlength="90" placeholder="tiktok @you · ig @you · discord.gg/you">
+       <label class="label" for="next-stream">Next stream (shown on Stream ending)</label><input id="next-stream" maxlength="40" placeholder="Friday 7 PM">
+       <div class="two decor-row"><label><span class="label">Decor</span><select id="decor"><option value="orbit">Orbit</option><option value="grid">Grid</option><option value="clean">Minimal</option></select></label><div><span class="label">Custom artwork</span><button class="ghost art-button" id="choose-art" title="Add a PNG, JPEG or WebP image">＋ Add image</button></div></div>
+       <div class="art-row" id="art-row" hidden><span id="art-name"></span><button class="link-button" id="remove-art">Remove</button></div>
+       <div class="divider"></div><div class="widget-head"><h3>Live widgets</h3><button class="link-button" data-action="widget-settings">Connect data ↗</button></div>
+       <label class="switch-row"><span><i>▤</i> Chat overlay</span><input type="checkbox" data-widget="chat"><b></b></label>
+       <label class="switch-row"><span><i>◉</i> Viewer count</span><input type="checkbox" data-widget="viewers"><b></b></label>
+       <label class="switch-row"><span><i>✦</i> New follower alert</span><input type="checkbox" data-widget="follower"><b></b></label>
+       <div class="divider"></div><div class="widget-head"><h3>Scene cards</h3></div>
+       <p class="muted card-note">Switch off any you don’t want. The Live scene is always set up.</p>
+       <label class="switch-row"><span><i>▶</i> Starting soon</span><input type="checkbox" data-card="starting"><b></b></label>
+       <label class="switch-row"><span><i>☀</i> Intro</span><input type="checkbox" data-card="intro"><b></b></label>
+       <label class="switch-row"><span><i>❚❚</i> Be right back</span><input type="checkbox" data-card="paused"><b></b></label>
+       <label class="switch-row"><span><i>■</i> Stream ending</span><input type="checkbox" data-card="ending"><b></b></label>
+      </div>
+     </aside>
+    </div>
+   </section>
+   <section id="page-channel" class="page" hidden>
+    <div class="title-row"><div><div class="eyebrow"><b></b> CHANNEL</div><h1>Channel setup<span>.</span></h1><p>Choose where you stream to personalize your overlay pack.</p></div></div>
+    <div class="setup-grid">
+     <div class="box"><h2>Your channel</h2><p class="muted">Pick a platform and enter your public channel name or link.</p><div class="platforms"><button data-platform="twitch"><b>▣</b><span>Twitch</span></button><button data-platform="kick"><b>K</b><span>KICK</span></button></div>
+      <label class="label" for="channel">Channel name or URL</label><input id="channel" placeholder="e.g. your_channel" maxlength="140" autocomplete="off">
+      <div class="actions"><button class="primary" id="save-channel">Save channel <span>→</span></button><button class="ghost" id="replay-onboarding">Open setup guide</button></div>
+     </div>
+     <div class="box connection-box"><h2>Streaming destination</h2><p class="muted">Add your stream key to set the destination in OBS. You can also install your scenes first.</p>
+      <label class="label" for="stream-key">Stream key</label><div class="password-row"><input id="stream-key" type="password" placeholder="Paste your stream key" autocomplete="off"><button class="ghost" id="reveal-key">Show</button></div>
+      <div id="kick-server-row" hidden><label class="label" for="kick-server">Kick server URL</label><input id="kick-server" placeholder="rtmps://… from your dashboard"></div>
+      <button class="link-button dash-link" id="dashboard">Open creator dashboard ↗</button>
+     </div>
+     <div class="box wide" id="widget-settings"><h2>Live widget connections</h2><p class="muted" id="widget-help">Use a hosted browser widget URL for any slot, or connect Twitch directly.</p>
+      <div id="twitch-link" class="account-row"><div><label class="label" for="twitch-client">Twitch public app Client ID</label><input id="twitch-client" placeholder="Paste a Twitch developer app Client ID" autocomplete="off"></div><button class="ghost" id="twitch-auth">Authorize Twitch ↗</button><button class="link-button" id="developer-link">Developer console ↗</button></div>
+      <div id="kick-link" class="account-row" hidden><div><label class="label" for="kick-token">Kick access token for viewer count</label><input id="kick-token" type="password" placeholder="Paste a Kick API access token" autocomplete="off"></div><button class="ghost" id="kick-auth">Connect viewer count</button><button class="link-button" id="kick-docs">Kick developer docs ↗</button></div>
+      <div class="inline-status" id="live-status" role="status"></div>
+      <div class="widgets-form"><label><span class="label">Chat widget URL</span><input data-url="chat" type="url" placeholder="https://…"></label><label><span class="label">Viewer count widget URL</span><input data-url="viewers" type="url" placeholder="https://…"></label><label><span class="label">Follower alert widget URL</span><input data-url="follower" type="url" placeholder="https://…"></label></div>
+      <div class="actions"><button class="ghost" id="save-widgets">Save widget connections</button></div>
+     </div>
+    </div>
+   </section>
+   <section id="page-obs" class="page" hidden>
+    <div class="title-row"><div><div class="eyebrow"><b></b> BROADCAST</div><h1>OBS &amp; diagnostics<span>.</span></h1><p>Install your scenes and check your local OBS setup.</p></div></div>
+    <div class="setup-grid">
+     <div class="box"><h2>One-click setup</h2><p class="muted">Creates an OBS profile and scene collection for this channel. Your starting scene opens when setup finishes.</p>
+      <label class="label" for="preset">Stream quality</label><select id="preset"><option value="balanced">Balanced · 1080p / 30 FPS</option><option value="smooth">Smooth · 1080p / 60 FPS</option><option value="stable">Stable · 720p / 30 FPS</option></select>
+      <label class="label" for="capture">Video capture</label><select id="capture"><option value="game">Game Capture · fullscreen game</option><option value="display">Display Capture · primary monitor</option><option value="card">Capture Card · console or second PC</option><option value="none">Add my own capture in OBS</option></select>
+      <div class="capture-panel" id="capture-card-fields" hidden>
+       <div class="capture-heading"><h3>Capture card inputs</h3><button class="ghost small" id="find-capture">Find capture cards</button></div>
+       <p class="muted" id="capture-discovery" role="status">Connect and power your capture card before searching.</p>
+       <label class="label" for="capture-device">Video device</label><select id="capture-device"><option value="">Auto · when one capture card is recognized</option></select>
+       <label class="label" for="capture-audio-device">Game audio</label><select id="capture-audio-device"><option value="">Embedded capture card audio</option></select>
+       <div class="capture-actions"><button class="ghost small" id="capture-check" aria-describedby="capture-check-help">Check capture signals</button><p class="muted" id="capture-check-help" role="status">Play game sound, move in the game, and speak during the check.</p></div>
+      </div>
+      <label class="switch-row mic-row"><span>Include microphone</span><input type="checkbox" id="mic"><b></b></label>
+      <div id="capture-mic-fields" hidden><label class="label" for="mic-device">Microphone device</label><select id="mic-device"><option value="">Windows default microphone</option></select></div>
+      <label class="switch-row mic-row"><span>Turn off added OBS stream delay</span><input type="checkbox" id="low-delay"><b></b></label>
+      <button class="link-button" id="latency-guide">Twitch low-latency settings ↗</button>
+      <div class="actions"><button class="primary" id="apply">Configure OBS <span>↗</span></button><button class="ghost" id="export">Get scene links</button></div>
+     </div>
+     <div class="box"><h2>OBS connection</h2><p class="muted">Open OBS on this computer, then Tools → WebSocket Server Settings: tick Enable WebSocket server, click Show Connect Info, and paste the password below.</p>
+      <div class="obs-fields"><label><span class="label">WebSocket port</span><input id="port" type="number" min="1" max="65535" placeholder="Auto · 4455"></label><label><span class="label">WebSocket password</span><input id="obs-password" type="password" autocomplete="off" placeholder="From Show Connect Info"></label></div>
+      <label class="label" for="obs-path">OBS executable <span class="muted">(optional)</span></label><div class="password-row"><input id="obs-path" placeholder="Find OBS automatically"><button class="ghost" id="choose-obs">Browse</button></div>
+      <div class="actions"><button class="ghost" id="diagnose">Run checks</button><button class="ghost" id="repair">Repair setup</button></div>
+      <div class="actions"><button class="link-button" id="watch-channel" hidden>Watch channel ↗</button><button class="link-button" id="twitch-inspector" hidden>Twitch Inspector ↗</button></div>
+     </div>
+     <div class="box wide" id="report-box"><h2>Setup report</h2><p id="report-note" class="muted" role="status">Setup and diagnostic results appear here.</p><div class="report-layout" id="report-layout"><ul id="report" class="report" hidden></ul><figure class="capture-preview" id="capture-preview" hidden><img id="capture-frame" alt="Game video frame from the OBS capture card"><figcaption>Capture card preview from OBS</figcaption></figure></div><div class="actions" id="open-pack-row" hidden><button id="open-pack" class="ghost">Open overlay folder ↗</button></div></div>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+<dialog id="pack-picker" aria-labelledby="pack-title">
+ <div class="pack-dialog">
+  <div class="pack-heading"><div><h2 id="pack-title">Scene packs</h2><p class="muted">Pick a look for all five broadcast scenes.</p></div><button class="icon-button" id="close-packs" aria-label="Close scene packs">×</button></div>
+  <div class="pack-grid" id="pack-grid"></div>
+ </div>
+</dialog>
+<dialog id="intro" aria-labelledby="intro-title">
+ <div class="intro-body">
+  <button id="close-intro" class="icon-button close" aria-label="Close setup guide">×</button>
+  <section id="intro-welcome">
+   <div class="intro-art" aria-hidden="true"><img src="stream-e-mark.png" alt=""></div>
+   <div class="eyebrow"><b></b> WELCOME TO STREAM-E</div>
+   <h2 id="intro-title">Let’s get started<span>.</span></h2>
+   <p>Set up your channel, choose what you’ll stream, and tune OBS for the experience you want.</p>
+   <button id="intro-start" class="primary">Choose your platform <span>→</span></button>
+  </section>
+  <form id="onboarding" hidden>
+   <div class="wizard-progress"><span id="wizard-progress-label">Step 1 of 3</span><progress id="wizard-progress" max="3" value="1" aria-label="Setup progress"></progress></div>
+   <section class="wizard-step" data-wizard-step="0">
+    <h2 id="wizard-platform-title" tabindex="-1">Where will you stream?</h2><p>Choose a platform and enter your channel name or link.</p>
+    <fieldset aria-label="Streaming platform" class="wizard-choices wizard-platforms">
+     <label class="wizard-choice"><input type="radio" name="wizard-platform" value="twitch"><span><strong>Twitch</strong></span></label>
+     <label class="wizard-choice"><input type="radio" name="wizard-platform" value="kick"><span><strong>Kick</strong></span></label>
+    </fieldset>
+    <label class="label" for="wizard-channel">Channel name or URL</label><input id="wizard-channel" maxlength="140" placeholder="e.g. your_channel" autocomplete="off">
+   </section>
+   <section class="wizard-step" data-wizard-step="1" hidden>
+    <h2 id="wizard-aim-title" tabindex="-1">What will you stream?</h2><p>Choose the format that fits most of your streams.</p>
+    <fieldset aria-label="Streaming format" class="wizard-choices">
+     <label class="wizard-choice"><input type="radio" name="wizard-aim" value="gameplay"><span><strong>Gameplay</strong><small>Console or PC games</small></span></label>
+     <label class="wizard-choice"><input type="radio" name="wizard-aim" value="variety"><span><strong>Variety or IRL</strong><small>A mix of games, camera, or other content</small></span></label>
+     <label class="wizard-choice"><input type="radio" name="wizard-aim" value="chatting"><span><strong>Just Chatting</strong><small>Camera and community</small></span></label>
+    </fieldset>
+   </section>
+   <section class="wizard-step" data-wizard-step="2" hidden>
+    <h2 id="wizard-quality-title" tabindex="-1">What matters most?</h2><p>Choose an OBS starting point. You can change it later.</p>
+    <fieldset aria-label="Streaming performance preference" class="wizard-choices">
+     <label class="wizard-choice"><input type="radio" name="wizard-preset" value="smooth"><span><strong>Smoother motion</strong><small>1080p at 60 FPS</small></span></label>
+     <label class="wizard-choice"><input type="radio" name="wizard-preset" value="balanced"><span><strong>Sharper picture</strong><small>1080p at 30 FPS</small></span></label>
+     <label class="wizard-choice"><input type="radio" name="wizard-preset" value="stable"><span><strong>More stable stream</strong><small>720p at 30 FPS, with less bandwidth and processing</small></span></label>
+    </fieldset>
+    <label class="switch-row wizard-capture"><span>I’m using a capture card</span><input id="wizard-card" type="checkbox"><b></b></label>
+   </section>
+   <p id="wizard-error" role="alert" hidden></p>
+   <div class="wizard-actions"><button id="wizard-back" type="button" class="ghost">← Back</button><button id="wizard-next" type="submit" class="primary">Continue <span>→</span></button></div>
+  </form>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,257 @@
+/* Stream-E "street" look: heavy outlined type, hard offset shadows, paper stickers, tape, halftone, ticker.
+   Loaded after overlay.css. Every rule is scoped to #stage so it wins over the base theme without !important.
+   Colours come from --accent (theme / pack / user pick); everything else is black, paper and white. */
+
+#stage{
+  --paper:#f3efe4; --black:#0b0b0b; --tape:#e9dfc3c7;
+  --display:Impact,Haettenschweiler,'Arial Narrow Bold','Arial Black',sans-serif;
+  --body:'Segoe UI','Segoe UI Variable Text',system-ui,sans-serif;
+  --hard:.55cqw .55cqw 0 var(--black);
+}
+
+/* ---------- Strip the old look ---------- */
+#stage .screen .grid,#stage .screen .stars,#stage .screen .horizon,#stage .screen .pack-atmosphere,#stage .screen .orbital,
+#stage .screen .guide,#stage .screen .frame-corner,#stage .screen .wave,#stage .screen .pack-trim,#stage .screen .kicker i,
+#stage .screen-foot,#stage .scene-handle>b,#stage .live-edge,#stage .pack-live-trim,#stage .screen-brand>span{display:none}
+#stage .scene-card::before,#stage .scene-card::after,#stage .art::after{content:none;display:none}
+
+/* ---------- Background: black, halftone dots in the accent, optional art knocked back ---------- */
+#stage .screen{background:var(--black)}
+#stage .backdrop{z-index:-1;background:
+  radial-gradient(circle,color-mix(in srgb,var(--accent),transparent 55%) 27%,transparent 31%) 0 0/1.05cqw 1.05cqw,var(--black);
+  -webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 78%);mask-image:linear-gradient(115deg,transparent 30%,#000 78%)}
+#stage .screen .art{opacity:.42;filter:grayscale(1) contrast(1.4) brightness(.62);mix-blend-mode:screen}
+#stage[data-custom-art] .screen .art{opacity:.5;filter:contrast(1.15) brightness(.55);mix-blend-mode:normal}
+#stage .screen::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--black) 0 28%,transparent 75%);opacity:.75}
+
+/* ---------- Top corners ---------- */
+#stage .screen-brand{left:4cqw;top:3.3cqw;z-index:6;padding:.45cqw .9cqw;background:var(--paper);color:var(--black);
+  font:400 1.45cqw/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-shadow:none;rotate:-2deg;box-shadow:var(--hard)}
+#stage .screen-status{right:4cqw;top:3.3cqw;z-index:6;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  color:var(--accent);font:400 1.75cqw/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-shadow:.22cqw .22cqw 0 var(--black)}
+#stage .screen-status b{display:none}
+#stage .screen-status span::before,#stage .screen-status span::after{content:"/// ";color:var(--paper)}
+#stage .screen-status span::after{content:" ///"}
+
+/* ---------- Main block ---------- */
+#stage .scene-card{left:5cqw;top:9.6cqw;width:57cqw;min-height:0;transform:none;padding:0;border:0;border-radius:0;
+  background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:block;text-align:left;animation:none}
+#stage .scene-copy{position:static;inset:auto;width:auto;max-width:none;margin:0;padding:0;transform:none}
+#stage .kicker{display:inline-block;margin:0 0 .4cqw .4cqw;padding:.35cqw 1.1cqw .3cqw;background:var(--accent);color:var(--black);
+  font:400 1.7cqw/1 var(--display);letter-spacing:.06em;text-transform:uppercase;rotate:-4deg;box-shadow:var(--hard);text-shadow:none}
+#stage .kicker span{color:inherit}
+#stage .screen h1{margin:.5cqw 0 1.3cqw;padding:0;rotate:-4deg;transform-origin:left bottom;
+  font:400 min(10.6cqw,calc(104cqw / var(--headline-chars,8)))/.9 var(--display);letter-spacing:.01em;text-transform:uppercase;
+  color:#fff;-webkit-text-stroke:.32cqw var(--black);paint-order:stroke fill;text-shadow:.6cqw .6cqw 0 var(--black);
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;filter:none;font-style:normal}
+#stage .screen h1 span{display:block;margin-top:0;color:#fff;background:none;-webkit-text-fill-color:currentColor;animation:none;
+  font:inherit;letter-spacing:inherit;text-shadow:.7cqw .7cqw 0 var(--accent)}
+#stage .screen h1 span:nth-child(2){color:var(--accent);margin-left:3.2cqw;text-shadow:.7cqw .7cqw 0 var(--paper)}
+#stage .scene-copy p{display:inline;margin:0;padding:.25cqw .7cqw;background:var(--black);color:var(--paper);
+  font:600 1.45cqw/2 var(--body);-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none;max-width:none;opacity:1}
+
+/* ---------- Timer sticker (starting / BRB) ---------- */
+#stage .scene-timer{position:relative;display:inline-grid;grid-template-columns:auto auto;align-items:end;gap:0 1.3cqw;
+  margin:2.4cqw 0 0 .6cqw;padding:1cqw 1.6cqw 1.1cqw;border:.28cqw solid var(--black);border-top:.28cqw solid var(--black);
+  background:var(--paper);color:var(--black);rotate:2deg;box-shadow:.7cqw .7cqw 0 var(--accent),1.15cqw 1.15cqw 0 var(--black);animation:none}
+#stage .scene-timer[hidden]{display:none}
+#stage .scene-timer::before,#stage .scene-timer::after{content:"";position:absolute;top:-1.1cqw;width:5.5cqw;height:1.7cqw;background:var(--tape);rotate:-8deg}
+#stage .scene-timer::before{left:-1.6cqw}
+#stage .scene-timer::after{right:-1.6cqw;rotate:9deg}
+#stage .timer-value,#stage .scene-timer[data-kind="away"] .timer-value{font:400 6.4cqw/.92 var(--display);letter-spacing:.02em;color:var(--black);
+  text-shadow:none;-webkit-text-stroke:0;font-variant-numeric:tabular-nums}
+#stage .timer-info{display:grid;gap:.5cqw;padding-bottom:.35cqw;min-width:9cqw}
+#stage .timer-label{font:400 1.6cqw/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--black)}
+#stage .scene-timer[data-kind="away"] .timer-label::before{content:none;display:none}
+#stage .timer-note:empty{display:none}
+#stage .timer-note{font:600 .95cqw/1.2 var(--body);color:var(--black)}
+#stage .timer-bar{height:1cqw;border:.22cqw solid var(--black);border-radius:0;background:var(--paper);overflow:hidden}
+#stage .timer-bar[hidden]{display:none}
+#stage .timer-bar i{display:block;height:100%;border-radius:0;background:repeating-linear-gradient(-45deg,var(--black) 0 .45cqw,var(--accent) .45cqw .9cqw);
+  box-shadow:none;transform-origin:left;transform:scaleX(var(--progress,0));width:100%}
+#stage .scene-timer.is-done{grid-template-columns:auto}
+#stage .scene-timer.is-done .timer-value{font-size:4.6cqw;color:var(--black);text-shadow:.3cqw .3cqw 0 var(--accent)}
+#stage .scene-timer.is-done .timer-info{display:none}
+
+/* ---------- Ending: follow sticker ---------- */
+#stage .scene-handle{position:relative;display:inline-block;margin:2.4cqw 0 0 .6cqw;padding:1.5cqw 1.8cqw 1.1cqw;border:.28cqw solid var(--black);
+  background:var(--accent);color:var(--black);rotate:-2deg;box-shadow:1cqw 1cqw 0 var(--black);animation:none;grid-template-columns:none}
+#stage .scene-handle[hidden]{display:none}
+#stage .scene-handle small{position:absolute;left:1.4cqw;top:-1.3cqw;padding:.35cqw .8cqw;background:var(--black);color:var(--paper);
+  font:400 1.15cqw/1 var(--display);letter-spacing:.08em;text-transform:uppercase;rotate:-3deg}
+#stage .scene-handle strong{display:block;font:400 min(3.6cqw,var(--handle-size,3cqw) * 1.25)/1 var(--display);letter-spacing:.02em;color:var(--black);text-shadow:none}
+#stage .handle-host{opacity:.65}
+
+/* ---------- Chat panel on scene cards ---------- */
+#stage .screen-panel{right:4.6cqw;top:11cqw;width:26.5cqw;height:29cqw;transform:none;rotate:1.6deg;padding:2.4cqw 1.2cqw 1.1cqw;
+  border:.28cqw solid var(--paper);border-radius:0;background:#141414;box-shadow:.8cqw .8cqw 0 var(--accent);backdrop-filter:none;-webkit-backdrop-filter:none}
+#stage .screen-panel h2{position:absolute;left:-1cqw;top:-1.5cqw;margin:0;padding:.4cqw 1.2cqw .35cqw;background:var(--accent);color:var(--black);
+  font:400 1.8cqw/1 var(--display);letter-spacing:.08em;text-transform:uppercase;rotate:-5deg;box-shadow:var(--hard);border:0}
+#stage .screen-panel h2::before,#stage .screen-panel h2::after{content:none;display:none}
+
+/* ---------- Chat lines (live chat box and the panel share the look) ---------- */
+#stage .screen-chat,#stage .chat{display:flex;flex-direction:column;justify-content:flex-end;gap:0;overflow:hidden}
+#stage .screen-chat{flex:1;min-height:0}
+#stage .screen-chat article,#stage .chat article{display:block;position:relative;width:auto;max-width:none;margin:0;padding:.55cqw .2cqw .6cqw;border:0;
+  border-bottom:.12cqw dashed #ffffff30;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;color:#fff;
+  font:500 1.08cqw/1.3 var(--body);overflow-wrap:anywhere;text-align:left;animation:st-chat-in .3s steps(3,end) both}
+#stage .screen-chat article:last-child,#stage .chat article:last-child{border-bottom:0}
+#stage .screen-chat article strong,#stage .chat article strong{display:inline;margin-right:.45cqw;color:var(--name-color,var(--accent));
+  font:700 1.08cqw/1.3 var(--body);text-shadow:none}
+#stage .screen-chat article strong::after,#stage .chat article strong::after{content:none}
+#stage .screen-chat article span,#stage .chat article span{display:inline;color:#fff;font:inherit;-webkit-line-clamp:unset}
+#stage .screen-panel[data-empty] .screen-chat::after{content:"chat's quiet... say something";display:block;padding:.6cqw .2cqw;color:#ffffff80;
+  font:italic 500 1cqw/1.3 var(--body)}
+
+/* Latest follower sticker */
+#stage .screen-latest{position:relative;margin-top:1cqw;padding:.7cqw 1cqw;border:.24cqw solid var(--black);border-radius:0;background:var(--accent);
+  color:var(--black);rotate:-2.5deg;box-shadow:var(--hard);display:block}
+#stage .screen-latest[hidden]{display:none}
+#stage .screen-latest::before,#stage .screen-latest::after{content:none;display:none}
+#stage .screen-latest small{display:block;font:400 .95cqw/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--black);opacity:.75}
+#stage .screen-latest strong{display:block;margin-top:.2cqw;font:400 1.9cqw/1 var(--display);letter-spacing:.02em;color:var(--black);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Ticker ---------- */
+#stage .ticker{position:absolute;z-index:4;left:-2cqw;right:-2cqw;bottom:2.7cqw;height:3.4cqw;overflow:hidden;rotate:-1.3deg;
+  background:var(--accent);border-block:.25cqw solid var(--black);box-shadow:0 .5cqw 0 var(--black)}
+#stage .ticker-track{display:flex;width:max-content;height:100%;align-items:center;animation:st-ticker 38s linear infinite}
+#stage .ticker-track span{padding-right:0;white-space:pre;font:400 2cqw/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--black)}
+#stage[data-scene="intro"] .ticker{rotate:1.3deg}
+
+/* ---------- Intro: one huge centered stamp ---------- */
+#stage[data-scene="intro"] .scene-card{left:50%;top:47%;width:86cqw;transform:translate(-50%,-50%);text-align:center}
+#stage[data-scene="intro"] .screen h1{rotate:-4deg;transform-origin:center;font-size:min(14cqw,calc(150cqw / var(--headline-chars,8)))}
+#stage[data-scene="intro"] .screen h1 span,#stage[data-scene="intro"] .screen h1 span:nth-child(2){margin-inline:auto}
+#stage[data-scene="intro"] .screen::after{background:radial-gradient(closest-side,var(--black),transparent);opacity:.7}
+
+/* ---------- Motion ---------- */
+#stage[data-motion="flow"] .scene-card .kicker,#stage[data-motion="pulse"] .scene-card .kicker{animation:st-slap .45s .05s cubic-bezier(.2,1.5,.4,1) both}
+#stage[data-motion="flow"] .screen h1,#stage[data-motion="pulse"] .screen h1{animation:st-stamp .5s .15s cubic-bezier(.2,1.4,.35,1) both}
+#stage[data-motion="flow"] .scene-copy p,#stage[data-motion="pulse"] .scene-copy p{animation:st-fade .3s .55s steps(2,end) both}
+#stage[data-motion="flow"] .scene-timer:not([hidden]),#stage[data-motion="flow"] .scene-handle:not([hidden]),
+#stage[data-motion="pulse"] .scene-timer:not([hidden]),#stage[data-motion="pulse"] .scene-handle:not([hidden]){animation:st-slap .5s .7s cubic-bezier(.2,1.5,.4,1) both}
+#stage[data-motion="flow"] .screen-panel:not([hidden]),#stage[data-motion="pulse"] .screen-panel:not([hidden]){animation:st-slap .5s .4s cubic-bezier(.2,1.5,.4,1) both}
+#stage[data-motion="pulse"] .scene-timer:not([hidden]){animation:st-slap .5s .7s cubic-bezier(.2,1.5,.4,1) both,st-wobble 2.6s 1.3s ease-in-out infinite}
+#stage[data-motion="off"] .ticker-track{animation:none}
+#stage[data-motion="off"] *{animation-duration:.01s;animation-delay:0s}
+
+/* =================== LIVE SCENE WIDGETS =================== */
+/* No logo / name badge during gameplay: the Live scene only shows the widgets the streamer switched on. */
+#stage .live-brand{display:none}
+#stage .screen-brand:has(.brand-text:empty){display:none}
+
+/* Viewer counter */
+#stage .viewer{right:4cqw;top:3.6cqw;padding:.45cqw .9cqw .45cqw .6cqw;gap:.55cqw;border:.22cqw solid var(--black);border-radius:0;
+  background:var(--paper);color:var(--black);box-shadow:.45cqw .45cqw 0 var(--accent),.8cqw .8cqw 0 var(--black);backdrop-filter:none;rotate:1.5deg;
+  font:400 1cqw/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+#stage .viewer span:first-child{width:.75cqw;height:.75cqw;border-radius:0;background:#d61f2c;font-size:0;color:transparent;box-shadow:none;animation:st-blink 1.2s steps(2,start) infinite}
+#stage .viewer span:first-child::after{content:none}
+#stage .viewer strong{font:400 1.9cqw/1 var(--display);letter-spacing:.02em;color:var(--black)}
+
+/* Live chat box */
+#stage .chat{right:4cqw;bottom:4.2cqw;width:25cqw;overflow:visible;padding:2.3cqw 1.1cqw .7cqw;border:.24cqw solid var(--paper);border-radius:0;background:#141414f0;
+  box-shadow:.7cqw .7cqw 0 var(--accent);backdrop-filter:none;rotate:-1deg}
+#stage .chat::before{content:"CHAT";position:absolute;left:-.8cqw;top:-1.2cqw;padding:.35cqw 1cqw .3cqw;background:var(--accent);color:var(--black);
+  font:400 1.5cqw/1 var(--display);letter-spacing:.08em;rotate:-4deg;box-shadow:var(--hard)}
+#stage .chat::after{content:none}
+#stage .chat article:not(:nth-last-child(-n+4)){opacity:.6}
+
+/* Follower alert: a sticker slapped on screen */
+#stage .follower{left:50%;top:4.8cqw;transform:translateX(-50%);min-width:26cqw;max-width:44cqw;padding:1.3cqw 2.2cqw 1.4cqw 1.3cqw;gap:1.2cqw;overflow:visible;
+  border:.3cqw solid var(--black);border-radius:0;background:var(--accent);color:var(--black);box-shadow:1cqw 1cqw 0 var(--black);backdrop-filter:none;
+  animation:st-alert-in .5s cubic-bezier(.2,1.5,.35,1) both}
+#stage .follower.fading{animation:st-alert-out .35s steps(3,end) forwards}
+#stage .follower::before{content:"";position:absolute;inset:auto;left:50%;top:-1.2cqw;width:7cqw;height:1.9cqw;translate:-50% 0;rotate:-3deg;background:var(--tape);
+  transform:none;animation:none}
+#stage .follower::after{content:"";position:absolute;left:0;right:0;bottom:-.3cqw;height:.55cqw;background:var(--black);transform-origin:left;
+  animation:st-timer 4.15s .4s linear both;width:auto}
+#stage .follower-icon{width:4.6cqw;border:.26cqw solid var(--black);border-radius:0;background:var(--paper);color:var(--black);font:400 2.8cqw/1 var(--display);
+  box-shadow:none;rotate:-6deg;animation:st-pop .45s .25s cubic-bezier(.2,1.8,.4,1) both}
+#stage .follower small{display:inline-block;padding:.3cqw .7cqw;background:var(--black);color:var(--paper);font:400 1cqw/1 var(--display);letter-spacing:.14em}
+#stage .follower strong{margin-top:.4cqw;font:400 3cqw/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:#fff;
+  -webkit-text-stroke:.22cqw var(--black);paint-order:stroke fill;text-shadow:.3cqw .3cqw 0 var(--black);animation:none}
+
+/* ---------- Keyframes ---------- */
+@keyframes st-ticker{to{transform:translateX(-50%)}}
+@keyframes st-stamp{0%{opacity:0;transform:scale(1.6)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes st-slap{0%{opacity:0;transform:scale(1.35) rotate(-6deg)}100%{opacity:1;transform:none}}
+@keyframes st-fade{from{opacity:0}to{opacity:1}}
+@keyframes st-wobble{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+@keyframes st-chat-in{from{opacity:0;transform:translateX(-1cqw)}to{opacity:1;transform:none}}
+@keyframes st-blink{to{visibility:hidden}}
+@keyframes st-alert-in{0%{opacity:0;transform:translateX(-50%) scale(1.8) rotate(-8deg)}100%{opacity:1;transform:translateX(-50%) rotate(-2deg)}}
+@keyframes st-alert-out{to{opacity:0;transform:translateX(-50%) scale(.9) rotate(-2deg)}}
+@keyframes st-pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+@keyframes st-timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* Ending: "next stream" tape under the follow sticker */
+#stage .scene-next{display:flex;align-items:baseline;gap:.9cqw;width:max-content;max-width:52cqw;margin:2cqw 0 0 2.4cqw;padding:.55cqw 1.2cqw .5cqw;
+  background:var(--black);border:.22cqw solid var(--paper);rotate:1.5deg;box-shadow:.45cqw .45cqw 0 var(--accent)}
+#stage .scene-next[hidden]{display:none}
+#stage .scene-next small{font:400 1.2cqw/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+#stage .scene-next strong{font:400 2cqw/1 var(--display);letter-spacing:.03em;text-transform:uppercase;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage[data-motion="flow"] .scene-next:not([hidden]),#stage[data-motion="pulse"] .scene-next:not([hidden]){animation:st-slap .5s .85s cubic-bezier(.2,1.5,.4,1) both}
+
+/* =================== SIGNATURE PACK (verified streamers) ===================
+   Driven by [data-signature] + --sig-a (accent), --sig-b (accent2), --sig-tilt and [data-sig-pattern] set from overlay.js.
+   --accent is switched to --sig-a inline, so every existing widget already picks it up. */
+#stage .sig-tag,#stage .sig-sticker{display:none}
+
+/* Graffiti tag: the streamer's name, huge and outlined, drifting behind everything */
+#stage[data-signature] .sig-tag{position:absolute;inset:-14cqw -24cqw;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:1.2cqw;
+  pointer-events:none;rotate:var(--sig-tilt);opacity:.24}
+#stage[data-signature] .sig-tag span{display:block;width:max-content;white-space:pre;font:400 13.5cqw/.9 var(--display);letter-spacing:.03em;
+  text-transform:uppercase;color:transparent;-webkit-text-stroke:.17cqw var(--sig-b)}
+#stage[data-signature] .sig-tag span:nth-child(2){margin-left:-21cqw;-webkit-text-stroke-width:.26cqw}
+#stage[data-signature] .sig-tag span:nth-child(3){margin-left:-9cqw}
+#stage[data-signature][data-scene="intro"] .sig-tag{opacity:.2}
+
+/* Background pattern in accent2, masked like the halftone so the left stays readable */
+#stage[data-signature] .backdrop{--sig-ink:color-mix(in srgb,var(--sig-b),transparent 58%)}
+#stage[data-sig-pattern="dots"] .backdrop{background:radial-gradient(circle,var(--sig-ink) 27%,transparent 31%) 0 0/1.05cqw 1.05cqw,var(--black)}
+#stage[data-sig-pattern="stripes"] .backdrop{--sig-ink:color-mix(in srgb,var(--sig-b),transparent 74%);
+  background:repeating-linear-gradient(-45deg,var(--sig-ink) 0 1cqw,transparent 1cqw 2.6cqw),var(--black)}
+#stage[data-sig-pattern="checker"] .backdrop{--sig-ink:color-mix(in srgb,var(--sig-b),transparent 76%);
+  background:conic-gradient(var(--sig-ink) 25%,transparent 0 50%,var(--sig-ink) 0 75%,transparent 0) 0 0/2.2cqw 2.2cqw,var(--black)}
+#stage[data-sig-pattern="zigzag"] .backdrop{--sig-ink:color-mix(in srgb,var(--sig-b),transparent 70%);background:
+  linear-gradient(135deg,var(--sig-ink) 25%,transparent 25%) -1.1cqw 0/2.2cqw 2.2cqw,
+  linear-gradient(225deg,var(--sig-ink) 25%,transparent 25%) -1.1cqw 0/2.2cqw 2.2cqw,
+  linear-gradient(315deg,var(--sig-ink) 25%,transparent 25%) 0 0/2.2cqw 2.2cqw,
+  linear-gradient(45deg,var(--sig-ink) 25%,transparent 25%) 0 0/2.2cqw 2.2cqw,var(--black)}
+
+/* Headline offsets in accent2 */
+#stage[data-signature] .screen h1 span,#stage[data-signature] .screen h1 span:nth-child(2){text-shadow:.7cqw .7cqw 0 var(--sig-b)}
+
+/* Follow sticker sits on the accent: keep the handle dark so any accent colour stays legible */
+#stage[data-signature] .scene-handle .handle-name{color:var(--black)}
+
+/* "Made for @name" sticker: under the status on starting / BRB / ending, centred under the headline on intro */
+#stage[data-signature] .sig-sticker{position:absolute;z-index:6;right:4.3cqw;top:5.65cqw;display:flex;align-items:center;gap:.6cqw;max-width:36cqw;
+  padding:.34cqw .95cqw .34cqw .34cqw;border:.22cqw solid var(--black);background:var(--paper);color:var(--black);
+  rotate:calc(var(--sig-tilt) * -.4);box-shadow:.4cqw .4cqw 0 var(--sig-b),.75cqw .75cqw 0 var(--black)}
+#stage[data-signature] .sig-sticker::before{content:"";position:absolute;left:-1.6cqw;top:-.55cqw;width:4cqw;height:1.25cqw;background:var(--tape);rotate:-32deg}
+#stage[data-signature] .sig-sticker small{padding:.32cqw .55cqw .28cqw;background:var(--black);color:var(--sig-a);font:400 .9cqw/1 var(--display);
+  letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+#stage[data-signature] .sig-sticker strong{min-width:0;font:400 clamp(1.2cqw,30cqw / var(--sig-chars,14),1.55cqw)/1 var(--display);letter-spacing:.03em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage[data-signature][data-scene="intro"] .sig-sticker{top:auto;right:auto;left:50%;bottom:9.2cqw;translate:-50% 0;padding:.55cqw 1.4cqw .55cqw .55cqw}
+#stage[data-signature][data-scene="intro"] .sig-sticker strong{font-size:2.2cqw}
+#stage[data-signature][data-scene="intro"] .sig-sticker small{font-size:1.15cqw}
+
+/* Live: chat tab shows @name; alert + viewer counter take the two colours */
+#stage[data-signature] .chat[data-title]::before{content:attr(data-title);text-transform:uppercase;white-space:nowrap}
+#stage[data-signature] .viewer{box-shadow:.45cqw .45cqw 0 var(--sig-b),.8cqw .8cqw 0 var(--black)}
+#stage[data-signature] .follower{box-shadow:.6cqw .6cqw 0 var(--sig-b),1.15cqw 1.15cqw 0 var(--black)}
+#stage[data-signature] .follower small{color:var(--sig-b)}
+#stage[data-signature] .follower strong{text-shadow:.3cqw .3cqw 0 var(--sig-b)}
+
+/* Motion */
+#stage[data-signature] .sig-tag span{animation:sig-drift 140s linear infinite}
+#stage[data-signature] .sig-tag span:nth-child(2){animation-direction:reverse;animation-duration:170s}
+#stage[data-signature][data-motion="flow"] .sig-tag,#stage[data-signature][data-motion="pulse"] .sig-tag{animation:sig-in .9s ease-out both}
+#stage[data-signature][data-motion="flow"] .sig-sticker:not([hidden]),#stage[data-signature][data-motion="pulse"] .sig-sticker:not([hidden]){animation:st-slap .5s .9s cubic-bezier(.2,1.5,.4,1) both}
+#stage[data-motion="off"] .sig-tag,#stage[data-motion="off"] .sig-tag span,#stage[data-motion="off"] .sig-sticker{animation:none}
+@keyframes sig-drift{to{transform:translateX(-50%)}}
+@keyframes sig-in{from{opacity:0;scale:1.08}}

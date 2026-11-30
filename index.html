@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream-E — free OBS scene setup for Twitch &amp; Kick streamers</title>
+<meta name="description" content="Stream-E is a free browser app that sets up OBS for you: starting soon, BRB and ending scenes, plus live chat, viewer count and follower alerts on stream. Twitch and Kick.">
+<meta name="keywords" content="OBS overlay, OBS setup, starting soon screen, BRB scene, Twitch overlay, Kick overlay, stream overlay free, OBS scenes">
+<link rel="canonical" href="https://fdev9155-debug.github.io/stream-e/">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/logo-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stream-E — free OBS scene setup for streamers">
+<meta property="og:description" content="Pick a look, click once, and OBS is ready: scene cards, live chat, viewer count and follower alerts.">
+<meta property="og:image" content="https://fdev9155-debug.github.io/stream-e/img/og.jpg">
+<meta property="og:url" content="https://fdev9155-debug.github.io/stream-e/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Stream-E Studio","operatingSystem":"Web browser, Windows 10, Windows 11","browserRequirements":"Requires a modern browser and OBS Studio 31+",
+ "applicationCategory":"MultimediaApplication","description":"Free Windows app that sets up OBS Studio with scene cards and live chat, viewer count and follower alerts for Twitch and Kick.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/fdev9155-debug/stream-e/releases/latest/download/Stream-E.exe","image":"https://fdev9155-debug.github.io/stream-e/img/og.jpg","url":"https://fdev9155-debug.github.io/stream-e/"}
+</script>
+<style>
+:root{--bg:#101010;--paper:#f2eee6;--muted:#a9a49a;--lime:#baff83;--line:#ffffff1c;
+  --type:'Bahnschrift','DIN Alternate','Arial Narrow',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--paper);font:400 18px/1.55 var(--type)}
+body{margin:0;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:screen;z-index:9;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:.2em;font-size:14px}
+.brand img{width:36px;height:36px}
+nav a{margin-left:26px;text-decoration:none;font-size:14px;letter-spacing:.2em;color:var(--muted)}
+nav a:hover{color:var(--paper)}
+.hero{padding:56px 0 40px}
+h1{margin:0;font-weight:700;font-stretch:condensed;font-variation-settings:'wdth' 75,'wght' 700;text-transform:uppercase;
+  font-size:clamp(56px,11vw,150px);line-height:.86;letter-spacing:-.005em}
+h1 span{display:block;color:var(--lime);text-shadow:.03em .02em 0 #ff4d6d88}
+.lede{max-width:600px;margin:28px 0 34px;font-size:21px;color:#cfcac0}
+.buttons{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-block;padding:16px 26px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;text-decoration:none;border:2px solid var(--paper)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:#101010}
+.btn.primary:hover{background:var(--paper);border-color:var(--paper)}
+.btn.ghost:hover{background:var(--paper);color:#101010}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.small{font-size:14px;color:var(--muted);margin-top:14px}
+.shot{margin:46px 0 0;border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:70px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 30px;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px 40px}
+.grid h3{margin:0 0 6px;font-size:22px;font-weight:700}
+.grid p{margin:0;color:#cfcac0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.gallery figure{margin:0;border:1px solid var(--line)}
+.gallery img{display:block;width:100%;height:auto}
+.gallery figcaption{padding:10px 14px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px 40px}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-weight:700;font-size:54px;line-height:1;color:var(--lime);margin-bottom:10px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:20px}
+details p{color:#cfcac0;margin:12px 0 0;max-width:760px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+.brand{white-space:nowrap}
+@media (max-width:600px){nav a{margin-left:14px;letter-spacing:.1em;font-size:13px}nav a:first-child{display:none}.lede{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><img src="img/logo-180.png" alt="" width="36" height="36">STREAM-E</a>
+  <nav><a href="#features">Features</a><a href="#download">Download</a><a href="privacy.html">Privacy</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>OBS set up <span>in one click.</span></h1>
+  <p class="lede">Stream-E is free and runs right in your browser. Pick a look, click once, and OBS gets your starting soon, live, be right back and ending scenes, with live chat on stream. Nothing to install.</p>
+  <div class="buttons" id="download">
+    <a class="btn primary" href="app/">Open Stream-E</a>
+    <a class="btn ghost" href="https://github.com/fdev9155-debug/stream-e/releases/latest/download/Stream-E.exe">Windows app</a>
+    <a class="btn ghost" href="#" aria-disabled="true" title="Coming soon">Microsoft Store</a>
+  </div>
+  <p class="small">Free. Works with OBS Studio 31 or later. The Windows app adds viewer count and follower alerts.</p>
+  <figure class="shot"><img src="img/starting.jpg" width="1280" height="720" alt="Starting soon scene made by Stream-E with a countdown and live chat"></figure>
+</div>
+
+<section id="features">
+  <h2>What it does</h2>
+  <div class="grid">
+    <div><h3>Sets up OBS for you</h3><p>Creates your scenes, stream profile and capture source (game, display or capture card) and checks your mic and game audio.</p></div>
+    <div><h3>Scene cards</h3><p>Starting soon with a countdown, be right back with an away timer, stream ending with your channel and next stream. Switch off any you don't want.</p></div>
+    <div><h3>Live chat on screen</h3><p>Twitch chat shows up on stream and on your scene cards with no login. Deleted messages and timeouts are removed.</p></div>
+    <div><h3>Viewer count and follower alerts</h3><p>Connect your Twitch account to show your live viewer count and a follower alert with an optional sound.</p></div>
+    <div><h3>Made for your channel</h3><p>When Twitch confirms your channel you get a verified badge and a Signature pack generated from your name.</p></div>
+    <div><h3>Your look</h3><p>Themes, accent colours, your own artwork, headlines and socials. Everything previews live before it goes to OBS.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Scenes</h2>
+  <div class="gallery">
+    <figure><img src="img/brb.jpg" width="1280" height="720" loading="lazy" alt="Be right back scene with an away timer and chat"><figcaption>Be right back</figcaption></figure>
+    <figure><img src="img/ending.jpg" width="1280" height="720" loading="lazy" alt="Stream ending scene with channel link and next stream time"><figcaption>Stream ending</figcaption></figure>
+    <figure><img src="img/live.jpg" width="1280" height="720" loading="lazy" alt="Live scene with chat box, viewer count and a new follower alert"><figcaption>Live: chat, viewers, follower alert</figcaption></figure>
+    <figure><img src="img/starting.jpg" width="1280" height="720" loading="lazy" alt="Starting soon scene with countdown"><figcaption>Starting soon</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Add your channel</h3><p>Type your Twitch or Kick name and paste your stream key from your dashboard.</p></li>
+    <li><h3>Pick a look</h3><p>Choose a pack, colours and which scene cards you want. The preview updates as you go.</p></li>
+    <li><h3>Click Set up OBS</h3><p>Stream-E builds everything in OBS. Press Start Streaming in OBS when you're ready.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Is it free?</summary><p>Yes. No account, no subscription, no watermark.</p></details>
+  <details><summary>Do I need to install anything?</summary><p>No. Open Stream-E in your browser. The first time, turn on OBS's WebSocket server (in OBS: Tools → WebSocket Server Settings → Enable) and paste its password into Stream-E so it can set up your scenes.</p></details>
+  <details><summary>Windows says "Windows protected your PC" about the Windows app</summary><p>That's SmartScreen, which warns about new apps that aren't widely downloaded yet. Click "More info" and then "Run anyway", or use the browser version, which needs no download.</p></details>
+  <details><summary>Does it work with Kick?</summary><p>Yes for scenes and OBS setup. The viewer count works with a Kick access token. Kick doesn't offer chat to apps like this, so for Kick chat and follower alerts paste a browser-source link from a widget provider.</p></details>
+  <details><summary>What does it need?</summary><p>Windows 10 or 11, OBS Studio 31 or later, and Microsoft Edge WebView2, which is already on Windows 11.</p></details>
+  <details><summary>Does it collect my data?</summary><p>No. Settings stay on your PC and nothing is sent to us. See the <a href="privacy.html">privacy policy</a>.</p></details>
+</section>
+</main>
+
+<footer><span>© 2026 Stream-E</span><span><a href="privacy.html">Privacy</a></span></footer>
+</div>
+</body>
+</html>

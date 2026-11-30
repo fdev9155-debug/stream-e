@@ -1,0 +1,92 @@
+/* Stream-E scene cards, "printed poster" look. Loaded after street.css and replaces its card styling:
+   one typeface (Bahnschrift, built into Windows), two inks, film grain, no stickers / tape / tilt.
+   Live-scene widgets keep their street.css styling. */
+#stage{
+  --poster:'Bahnschrift','Bahnschrift Condensed','Segoe UI',sans-serif;
+  --ink2:var(--sig-b,color-mix(in srgb,var(--accent),#ff4d6d 55%));
+  --paper:#f2eee6;
+}
+#stage .screen{background:#101010}
+#stage .backdrop{background:#101010;-webkit-mask-image:none;mask-image:none}
+#stage[data-signature] .backdrop{-webkit-mask-image:none;mask-image:none}
+#stage .backdrop::after{content:"";position:absolute;inset:0;opacity:.13;mix-blend-mode:screen;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#stage .screen::after{background:linear-gradient(90deg,#101010 0 34%,#10101000 78%);opacity:.9}
+#stage .screen .art{opacity:.55;filter:grayscale(1) contrast(1.25) brightness(.75);mix-blend-mode:luminosity}
+
+/* corners: plain small type */
+#stage .screen-brand{left:5cqw;top:4.2cqw;padding:0;background:none;box-shadow:none;rotate:0deg;color:var(--paper);
+  font:700 1.05cqw/1 var(--poster);letter-spacing:.24em}
+#stage .screen-status{right:5cqw;top:4.2cqw;color:var(--paper);opacity:.75;font:600 1.05cqw/1 var(--poster);letter-spacing:.24em;text-shadow:none}
+#stage .screen-status span::before,#stage .screen-status span::after{content:none}
+#stage .screen-status b{display:inline-block;width:.6cqw;height:.6cqw;margin-right:.7cqw;border-radius:50%;background:var(--accent);box-shadow:none;animation:none}
+
+/* main block */
+#stage .scene-card{left:5cqw;top:50%;transform:translateY(-50%);width:62cqw}
+#stage .kicker{display:none}
+#stage .screen h1{margin:0 0 1.6cqw;rotate:0deg;font-family:var(--poster);font-weight:700;font-stretch:condensed;
+  font-variation-settings:'wdth' 75,'wght' 700;font-size:min(15.5cqw,calc(128cqw / var(--headline-chars,8)));line-height:.84;letter-spacing:-.005em;
+  -webkit-text-stroke:0;text-shadow:none}
+#stage .screen h1 span{margin:0;color:var(--paper);text-shadow:none;font:inherit;letter-spacing:inherit}
+#stage .screen h1 span:nth-child(2){margin-left:0;color:var(--accent);text-shadow:.32cqw .22cqw 0 color-mix(in srgb,var(--ink2),transparent 35%)}
+#stage[data-signature] .screen h1 span,#stage[data-signature] .screen h1 span:nth-child(2){text-shadow:.32cqw .22cqw 0 color-mix(in srgb,var(--ink2),transparent 35%)}
+#stage .scene-copy p{display:block;padding:0;background:none;color:#cbc6bb;font:400 1.55cqw/1.35 var(--poster);max-width:44cqw}
+
+/* countdown / away clock: just numbers and a hairline */
+#stage .scene-timer{display:grid;grid-template-columns:auto;gap:.7cqw;width:30cqw;margin:2.8cqw 0 0;padding:0;border:0;background:none;box-shadow:none;rotate:0deg;color:var(--paper)}
+#stage .scene-timer::before,#stage .scene-timer::after{content:none;display:none}
+#stage .timer-value,#stage .scene-timer[data-kind="away"] .timer-value{order:2;font:700 6.2cqw/1 var(--poster);font-variation-settings:'wdth' 75,'wght' 700;color:var(--paper);text-shadow:none;letter-spacing:.01em}
+#stage .timer-info{order:1;display:grid;gap:.6cqw;padding:0;min-width:0}
+#stage .timer-label{font:700 .95cqw/1 var(--poster);letter-spacing:.24em;color:var(--accent)}
+#stage .timer-bar{order:3;height:.28cqw;border:0;background:#ffffff26}
+#stage .timer-bar i{background:var(--accent)}
+#stage .scene-timer:has(.timer-bar:not([hidden])) .timer-bar{grid-row:3}
+#stage .scene-timer.is-done .timer-value{font-size:4cqw;color:var(--accent);text-shadow:none}
+
+/* ending */
+#stage .scene-handle{margin:2.6cqw 0 0;padding:0;border:0;background:none;box-shadow:none;rotate:0deg;display:block}
+#stage .scene-handle small{position:static;display:block;margin-bottom:.6cqw;padding:0;background:none;rotate:0deg;color:var(--accent);
+  font:700 .95cqw/1 var(--poster);letter-spacing:.24em}
+#stage .scene-handle strong,#stage[data-signature] .scene-handle strong{font:700 3.4cqw/1 var(--poster);font-variation-settings:'wdth' 75,'wght' 700;color:var(--paper)}
+#stage .handle-host{opacity:.55}
+#stage .scene-next{margin:1.6cqw 0 0;padding:0;border:0;background:none;box-shadow:none;rotate:0deg}
+#stage .scene-next small{color:var(--accent);font:700 .95cqw/1 var(--poster);letter-spacing:.24em}
+#stage .scene-next strong{color:var(--paper);font:600 1.6cqw/1 var(--poster)}
+
+/* chat on cards: a quiet column of text, no box */
+#stage .screen-panel{right:5cqw;top:auto;bottom:9cqw;height:auto;max-height:34cqw;width:24cqw;padding:0;border:0;background:none;box-shadow:none;rotate:0deg}
+#stage .screen-panel h2{position:static;margin:0 0 .9cqw;padding:0;background:none;box-shadow:none;rotate:0deg;color:var(--paper);opacity:.6;
+  font:700 .95cqw/1 var(--poster);letter-spacing:.24em}
+#stage .screen-chat article{padding:.45cqw 0;border-bottom:1px solid #ffffff14;font:400 1.1cqw/1.35 var(--poster);color:#e8e4dc;animation:none}
+#stage .screen-chat article strong{font:700 1.1cqw/1.35 var(--poster)}
+#stage .screen-latest{margin-top:1.2cqw;padding:.9cqw 0 0;border:0;border-top:1px solid #ffffff26;background:none;box-shadow:none;rotate:0deg;color:var(--paper)}
+#stage .screen-latest small{color:var(--accent);opacity:1;font:700 .85cqw/1 var(--poster);letter-spacing:.24em}
+#stage .screen-latest strong{margin-top:.4cqw;color:var(--paper);font:700 1.7cqw/1 var(--poster)}
+
+/* bottom line: socials etc., small and steady */
+#stage .ticker{left:5cqw;right:5cqw;bottom:3.4cqw;height:2.4cqw;rotate:0deg;background:none;border:0;border-top:1px solid #ffffff1f;box-shadow:none}
+#stage[data-scene="intro"] .ticker{rotate:0deg}
+#stage .ticker-track{animation-duration:60s}
+#stage .ticker-track span{font:600 .95cqw/2.4cqw var(--poster);letter-spacing:.24em;color:#ffffff80}
+
+/* signature extras toned down to match */
+#stage .sig-sticker{padding:0;border:0;background:none;box-shadow:none;rotate:0deg;color:var(--paper)}
+#stage .sig-sticker::before,#stage .sig-sticker::after{content:none;display:none}
+#stage .sig-sticker small{background:none;color:var(--ink2);font:700 .85cqw/1 var(--poster);letter-spacing:.24em}
+#stage .sig-sticker strong{font:700 1.05cqw/1 var(--poster);letter-spacing:.18em;color:var(--paper)}
+#stage .sig-tag{opacity:.1}
+
+/* intro: one centred line of type */
+#stage[data-scene="intro"] .scene-card{left:50%;top:50%;width:90cqw;transform:translate(-50%,-50%);text-align:center}
+#stage[data-scene="intro"] .screen h1{font-size:min(17cqw,calc(170cqw / var(--headline-chars,8)))}
+#stage[data-scene="intro"] .scene-copy p{margin-inline:auto}
+
+/* motion: a calm rise, no stamps */
+#stage .scene-card *,#stage .screen-panel,#stage .screen h1{animation:none}
+#stage[data-motion="flow"] .screen h1 span,#stage[data-motion="pulse"] .screen h1 span{animation:pz-rise .7s cubic-bezier(.2,.7,.2,1) both}
+#stage[data-motion="flow"] .screen h1 span:nth-child(2),#stage[data-motion="pulse"] .screen h1 span:nth-child(2){animation-delay:.12s}
+#stage[data-motion="flow"] .scene-copy p,#stage[data-motion="flow"] .scene-timer:not([hidden]),#stage[data-motion="flow"] .scene-handle:not([hidden]),
+#stage[data-motion="flow"] .screen-panel:not([hidden]){animation:pz-fade .8s .35s ease both}
+#stage[data-motion="off"] .ticker-track{animation:none}
+@keyframes pz-rise{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
+@keyframes pz-fade{from{opacity:0}to{opacity:1}}
