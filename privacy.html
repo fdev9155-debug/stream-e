@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream-E Studio Privacy Policy</title>
+<style>
+  :root {
+    --bg: #fbfbf8; --text: #1c1d22; --muted: #5b5e68; --line: #e2e2dc;
+    --accent: #2f7a12; --card: #ffffff; --code: #f0f0ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101118; --text: #ecedf2; --muted: #a6a9b5; --line: #2a2c36;
+      --accent: #baff83; --card: #171821; --code: #22242e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 24px 0 6px; }
+  p, li { overflow-wrap: anywhere; }
+  ul { padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  .meta { color: var(--muted); margin: 0 0 24px; }
+  .summary {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 16px 20px; margin: 24px 0;
+  }
+  .summary ul { margin: 8px 0 0; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+  a { color: var(--accent); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 12px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stream-E Studio Privacy Policy</h1>
+  <p class="meta">Last updated: 30 November 2026</p>
+
+  <p>Stream-E Studio ("Stream-E", "the app") is a free Windows app that designs animated stream scenes for a Twitch or Kick channel and installs them into OBS Studio on your PC. This policy explains what the app stores, what it sends, and where.</p>
+
+  <div class="summary">
+    <strong>The short version</strong>
+    <ul>
+      <li>Stream-E has no account system, no analytics, no telemetry, no crash reporting and no ads.</li>
+      <li>Nothing is sent to the developer. The developer runs no server that the app talks to.</li>
+      <li>Your settings and artwork stay on your PC.</li>
+      <li>The app talks only to Twitch or Kick (for chat, viewer count and follower alerts) and to OBS on your own PC.</li>
+      <li>Twitch and Kick sign-in tokens are kept in memory only and are gone when you close the app.</li>
+    </ul>
+  </div>
+
+  <h2>1. What is stored on your PC</h2>
+  <p>Stream-E keeps its files in its own data folder in your Windows user profile (normally <code>%LOCALAPPDATA%\Stream-E</code>). Nothing in this folder is uploaded anywhere by Stream-E.</p>
+
+  <h3>Settings file</h3>
+  <p><code>settings.json</code> holds:</p>
+  <ul>
+    <li>Your platform (Twitch or Kick) and public channel name, plus the same style and capture choices for any other channels you have set up before.</li>
+    <li>Your scene design: scene pack, theme, accent colour, on-screen name, headlines, motion and decor options, countdown length, alert sound choice, which scene cards are on, your socials text and next stream time.</li>
+    <li>Which live widgets are switched on, and any hosted widget links you paste (chat, viewer count, follower alert). Some providers give private links; treat them like passwords.</li>
+    <li>OBS options: stream goal, quality preset, capture method, the capture card, game audio and microphone devices you picked, whether to include the mic and turn off stream delay, and the OBS program location and WebSocket port if you entered them.</li>
+    <li>The file name of artwork you added, and whether you have seen the setup guide.</li>
+  </ul>
+
+  <h3>Artwork</h3>
+  <p>When you add an image, Stream-E copies it into its data folder so it is still there if you move the original.</p>
+
+  <h3>Scene files</h3>
+  <p>When you set up OBS or click <em>Export scenes</em>, Stream-E writes your scenes as HTML, CSS and JavaScript files into the <code>Overlay packs</code> or <code>Exports</code> folder inside its data folder. These files include your channel name, scene design, artwork and any hosted widget links, because OBS needs them to show your scenes. If you share these files, you share that information too.</p>
+
+  <h3>Live feed file</h3>
+  <p>While Stream-E is open, it writes a small <code>events.json</code> file next to your scene files about every second so the scenes in OBS can show live data. It contains the most recent Twitch chat messages (up to 30: the chatter's display name, message text, name colour and time), the current viewer count and the latest follower's name. It is overwritten constantly and deleted when there is no live data, for example after you switch channels or the next time Stream-E starts.</p>
+
+  <h3>What is <em>not</em> stored by Stream-E</h3>
+  <ul>
+    <li><strong>Stream key</strong> and <strong>Kick server URL:</strong> Stream-E does not save these. It passes them to OBS on your PC, and OBS saves them in the Stream-E profile in OBS's own settings, the same as if you typed them into OBS.</li>
+    <li><strong>Twitch and Kick tokens:</strong> the Twitch access and refresh tokens from <em>Authorize Twitch</em>, the Twitch Client ID you enter, and any Kick access token you paste are kept in memory only. They are never written to disk and are gone when you close the app or switch channels. You need to reconnect after restarting.</li>
+    <li><strong>OBS WebSocket password you type:</strong> used for that connection only and not saved.</li>
+    <li><strong>Capture check pictures:</strong> the preview frame and audio levels from <em>Check capture signals</em> are shown in the app and not saved.</li>
+  </ul>
+  <p>The app's built-in window runs in private mode, so it does not keep browser cookies or cache between sessions.</p>
+
+  <h2>2. Changes Stream-E makes to OBS</h2>
+  <ul>
+    <li>If OBS is closed and its WebSocket server is off, Stream-E turns it on by editing OBS's own WebSocket settings file (<code>%APPDATA%\obs-studio\plugin_config\obs-websocket\config.json</code>, or the portable OBS equivalent). It enables password protection and, if no password exists, creates a random one. Stream-E reads this file to connect to OBS later.</li>
+    <li>Stream-E can start OBS from its installed location. It reads the Windows registry only to find where OBS is installed.</li>
+    <li>Through OBS's WebSocket connection it creates a profile and scene collection for your channel, adds scenes, sources and audio settings, sets video and output settings, and saves your stream destination and key into that OBS profile.</li>
+  </ul>
+
+  <h2>3. What is sent, and where</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Destination</th><th>When</th><th>What is sent</th></tr></thead>
+    <tbody>
+      <tr><td>OBS Studio on your PC<br><code>ws://127.0.0.1</code> (default port 4455)</td><td>Set up OBS, Configure OBS, Run checks, Repair setup, capture checks</td><td>Scene, source, audio and video settings, your stream key and server (if entered), and the OBS WebSocket password. This connection never leaves your PC.</td></tr>
+      <tr><td>Twitch chat<br><code>irc-ws.chat.twitch.tv</code></td><td>Whenever a Twitch channel is saved and the app is open</td><td>Your channel name. Stream-E joins chat anonymously as a read-only guest (no login). It cannot send chat messages.</td></tr>
+      <tr><td>Twitch sign-in<br><code>id.twitch.tv</code></td><td>Only after you click <em>Authorize Twitch</em></td><td>The Twitch Client ID and the requested permission (<code>moderator:read:followers</code>, read followers only). You approve the sign-in on twitch.tv in your own browser. Tokens are then checked and refreshed with Twitch.</td></tr>
+      <tr><td>Twitch API<br><code>api.twitch.tv</code>, <code>eventsub.wss.twitch.tv</code></td><td>While Twitch is authorized and the app is open</td><td>Your token, Client ID and channel name, to look up your channel, read the live viewer count and receive new-follower notifications.</td></tr>
+      <tr><td>Kick API<br><code>api.kick.com</code></td><td>Only after you paste a Kick token and connect</td><td>Your token and channel name, to read the live viewer count about every 30 seconds.</td></tr>
+      <tr><td>Hosted widget providers</td><td>When OBS shows a scene that uses a hosted widget link you added</td><td>OBS loads the link directly from the provider. Stream-E itself does not contact the provider; that provider's privacy policy applies.</td></tr>
+      <tr><td>Your default web browser</td><td>When you click a help or dashboard link</td><td>Stream-E opens pages such as your Twitch or Kick creator dashboard, your channel page, Twitch Inspector, developer documentation or a scene pack's reference page. What happens on those sites is covered by their own policies.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Twitch and Kick handle data they receive under their own privacy policies. Stream-E only reads public chat, the viewer count and follower events for the channel you set up.</p>
+
+  <h2>4. No analytics, telemetry or developer servers</h2>
+  <p>Stream-E contains no analytics, usage tracking, advertising, crash reporting or update-check code, and it does not send any information to the developer. The connections listed above are the only network connections the app makes.</p>
+
+  <h2>5. Other people's data (chat and followers)</h2>
+  <p>Chat messages and follower names belong to the people who wrote them on Twitch. Stream-E shows them on your overlay, keeps at most the latest 30 messages in memory and in the live feed file described above, and removes messages that your channel's moderators delete or that belong to users who are timed out or banned. It does not keep a chat history.</p>
+
+  <h2>6. Children</h2>
+  <p>Stream-E is a tool for streamers and does not knowingly collect information from anyone, including children. It has no accounts and sends nothing to the developer.</p>
+
+  <h2>7. Deleting your data</h2>
+  <ul>
+    <li>Uninstall Stream-E, or delete its data folder, to remove its settings, artwork and scene files.</li>
+    <li>To remove what Stream-E set up in OBS, delete the Stream-E profile and scene collection in OBS, and turn off the WebSocket server under <em>Tools → WebSocket Server Settings</em> if you do not need it.</li>
+    <li>To revoke Twitch access, disconnect Stream-E under <em>Connections</em> in your Twitch account settings. Stream-E does not keep the token after it closes anyway.</li>
+  </ul>
+
+  <h2>8. Changes to this policy</h2>
+  <p>If what the app stores or sends changes, this page will be updated and the date at the top will change.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions about privacy in Stream-E Studio: <strong>[your contact email]</strong></p>
+
+  <footer>Stream-E Studio is not affiliated with Twitch, Kick or the OBS Project.</footer>
+</main>
+</body>
+</html>
